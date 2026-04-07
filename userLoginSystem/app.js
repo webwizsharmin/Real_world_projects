@@ -1,5 +1,11 @@
 const users = JSON.parse(localStorage.getItem("users")) || [];
 
+// current user
+// let currentUser = userRegSystem();
+
+// Track Login state
+let isLoggedIn = false;
+
 // Validate password
 function isStrongPassword(password) {
   // Regex for: 1 Uppercase, 1 Lowercase, 1 Number, 1 Special Char, Min 8 Length
@@ -19,16 +25,23 @@ function createAccount() {
     return null;
   }
 
+  const isTaken = users.some((user) => user.username === username);
+
+  if (isTaken) {
+    alert("Already taken. Try another!");
+  } else {
+    //   Add new user Object to array
+    users.push({ username, password });
+  }
+
   if (!isStrongPassword(password)) {
     alert("password must be strong and 8 characters long.");
     return null;
   }
 
-  //   Add new user Object to array
-  users.push({ username, password });
-
   //  Save updated array back to localStorage
   localStorage.setItem("users", JSON.stringify(users));
+  isLoggedIn = true;
 
   return { username, password };
 }
